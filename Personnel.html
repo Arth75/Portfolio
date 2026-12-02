@@ -1,113 +1,281 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Personnel</title>
+    <title>Projets – Stage</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <style>
- body {
-    font-family: Arial, Helvetica, sans-serif;
-    margin: 0;
-    padding: 0;
+#stage {
+    padding: 40px;
     background: #f2e8df;
-    color: Black;
-}
-
-header {
-    text-align: center;
-    padding: 30px;
-    background: #f2e8df;
-    color: DarkTurquoise;
-}
-
-header h1 {
-    margin: 0;
-    font-size: 2.2em;
-}
-
-.bloc {
-    background: white;
-    margin: 30px auto;
-    padding: 25px;
+    border-radius: 10px;
     max-width: 900px;
-    border-radius: 8px;
+    margin: 50px auto;
     box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    font-family: Arial, sans-serif;
 }
 
-.bloc h2 {
-    color: Black;
+#stage h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: DarkTurquoise;
+    text-align: center;
+}
+
+#stage .sous-titre {
+    text-align: center;
+    color: #555;
+    margin-bottom: 30px;
+    font-style: italic;
+}
+
+#stage h3 {
+    margin-top: 35px;
     margin-bottom: 15px;
+    color: DarkTurquoise;
+    border-bottom: 2px solid DarkTurquoise;
+    padding-bottom: 5px;
 }
 
-ul {
-    padding-left: 20px;
+#stage p, #stage li {
+    font-size: 1rem;
+    line-height: 1.7;
 }
 
-.competences li {
-    margin: 8px 0;
+#stage ul {
+    margin-left: 20px;
 }
 
-.table-container {
-    overflow-x: auto;
+/* Fiche d'identité du stage */
+.fiche-stage {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
 }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
+.fiche-stage div {
+    flex: 1 1 200px;
+}
+
+.fiche-stage strong {
+    display: block;
+    color: DarkTurquoise;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+/* Liste des technologies, sous forme de badges */
+.badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.badge {
+    background: DarkTurquoise;
+    color: white;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+}
+
+/* Galerie de captures d'écran */
+.galerie {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
     margin-top: 15px;
 }
 
-th, td {
-    padding: 12px;
-    border: 1px solid #ddd;
+.galerie figure {
+    margin: 0;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
 }
 
-th {
-    background: #2b4c7e;
-    color: white;
+.galerie figure:hover {
+    transform: translateY(-5px);
 }
 
-tr:nth-child(even) {
-    background: #f2e8df;
+.galerie img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+    cursor: pointer;
 }
 
-footer {
-    text-align: center;
-    padding: 20px;
-    background: #f2e8df;
+.galerie figcaption {
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    color: #333;
+}
+
+/* Bloc problème / solution */
+.probleme-solution {
+    background: white;
+    border-left: 4px solid DarkTurquoise;
+    padding: 15px 20px;
+    border-radius: 0 8px 8px 0;
+    margin: 15px 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.probleme-solution h4 {
     color: DarkTurquoise;
-    margin-top: 40px;
-} 
-</style>
-    <header>
-        <h1>Projets – Personnels</h1>
-        <p>Document sur le projet Personnel</p>
-    </header>
-<section class="projets">
-  <h3>Projet personnel</h3>
+    margin-bottom: 8px;
+}
 
-  <div class="exp-item">
-    <h4>Gestion du personnel de la M2L <span class="date">2026</span></h4>
+/* Lightbox simple (agrandissement d'image au clic) */
+.lightbox {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.85);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.lightbox.actif {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 8px;
+}
+
+.lightbox .fermer {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+}
+</style>
+
+<section id="stage">
+    <h2>Mon Stage chez Le Crous</h2>
+    <p class="sous-titre">Développeur Web — [Durée du stage, ex : Mars à Mai 2026]</p>
+    
+    <div class="fiche-stage">
+        <div>
+            <strong>Entreprise</strong>
+            Le Crous Lille Nord Pas de Calais
+        </div>
+        <div>
+            <strong>Secteur</strong>
+            Secteur Publique
+        </div>
+        <div>
+            <strong>Durée</strong>
+            [X semaines, du JJ/MM au JJ/MM]
+        </div>
+        <div>
+            <strong>Lieu</strong>
+            Lille Nord Pas de Calais 
+        </div>
+    </div>
+
+    <h3>Contexte de l'entreprise</h3>
     <p>
-      Application Java en ligne de commande pour gérer les employés des ligues
-      de la Maison des Ligues de Lorraine. Passage d'une sauvegarde par fichier
-      à une base de données MySQL pour la rendre multi-utilisateurs, avec trois
-      niveaux d'habilitation : employé (lecture seule), administrateur de ligue
-      et super-administrateur.
+    L'entreprise publique Le Crous a pour mission de venir en aide aux jeunes étudiants ayant des difficultées financières en proposant des bourses, des logements...  
+    </p>
+
+    <h3>Mes missions</h3>
+    <ul>
+        <li>Création d'un site</li>
+        <li>Démontage d'un PC</li>
+    </ul>
+
+    <h3>Technologies et outils utilisés</h3>
+    <div class="badges">
+        <span class="badge">PHP</span>
+        <span class="badge">HTML</span>
+        <span class="badge">CSS</span>
+        <span class="badge">WordPress</span>
+
+    </div>
+
+    <h3>Le projet en détail</h3>
+    <p>
+        [Expliquez en profondeur le projet principal sur lequel vous avez travaillé : l'objectif,
+        les choix techniques, l'architecture mise en place, votre rôle précis dans l'équipe.]
     </p>
     <p>
-      Architecture 3-tiers conservée (présentation, métier, accès aux données).
-      Technologies : Java, JDBC, MySQL, Git.
+        [Continuez avec le déroulement : les étapes clés, comment vous avez abordé les difficultés,
+        ce que vous avez appris techniquement.]
     </p>
+
+    <!-- Problèmes rencontrés et solutions -->
+    <h3>Difficultés rencontrées</h3>
+    <div class="probleme-solution">
+        <h4>[Nom du problème rencontré]</h4>
+        <p>[Décrivez le problème, puis la solution que vous avez trouvée ou mise en place.]</p>
+    </div>
+    <div class="probleme-solution">
+        <h4>[Nom d'un autre problème]</h4>
+        <p>[Description et solution.]</p>
+    </div>
+
+    <!-- Galerie de captures d'écran -->
+    <h3>Captures d'écran</h3>
+    <div class="galerie">
+        <figure>
+            <img src="images/stage/capture1.png" alt="[Description de la capture 1]" onclick="agrandir(this.src)">
+            <figcaption>[Légende de la capture 1]</figcaption>
+        </figure>
+        <figure>
+            <img src="images/stage/capture2.png" alt="[Description de la capture 2]" onclick="agrandir(this.src)">
+            <figcaption>[Légende de la capture 2]</figcaption>
+        </figure>
+        <figure>
+            <img src="images/stage/capture3.png" alt="[Description de la capture 3]" onclick="agrandir(this.src)">
+            <figcaption>[Légende de la capture 3]</figcaption>
+        </figure>
+    </div>
+
+    <!-- Bilan -->
+    <h3>Ce que ce stage m'a apporté</h3>
     <p>
-      <a href="https://github.com/Arth75/personnel" target="_blank" rel="noopener">
-        Voir le projet sur GitHub
-      </a>
+        [Compétences techniques acquises, soft skills développées, ce que vous retenez de cette
+        expérience, et comment elle s'inscrit dans votre parcours.]
     </p>
-  </div>
 </section>
+
+<!-- Lightbox pour agrandir les captures -->
+<div class="lightbox" id="lightbox" onclick="fermerLightbox()">
+    <span class="fermer" onclick="fermerLightbox()">&times;</span>
+    <img id="lightbox-img" src="" alt="Capture agrandie">
+</div>
+
+<script>
+function agrandir(src) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('actif');
+}
+
+function fermerLightbox() {
+    document.getElementById('lightbox').classList.remove('actif');
+}
+</script>
+
 </body>
 </html>
