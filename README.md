@@ -4,6 +4,6 @@ Voici le lien vers mon Portfolio
 
 Ce Portfolio me présente moi ainsi que mes projets futurs 
 
-Technologie utilisées : 
+Technologies utilisées : 
 
 - HTML / CSS 
