@@ -6,4 +6,4 @@ Ce Portfolio me présente moi ainsi que mes projets futurs
 
 Technologie utilisées : 
 
--HTML / CSS 
+- HTML / CSS 
