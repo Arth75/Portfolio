@@ -1,12 +1,22 @@
-<html>
+
+<html lang="fr">
 <head>
-  <meta charset="utf-8" />
-  <title>Portfolio : Arthur Lee</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio : Arthur Lee</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+
 <style>
+
+body {
+    background: #ffffff;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
 #veille {
     padding: 40px;
     background: #f2e8df;
@@ -16,28 +26,49 @@
     box-shadow: 0 4px 20px rgba(0,0,0,0.1);
     font-family: Arial, sans-serif;
 }
-
 #veille h2 {
     font-size: 2rem;
-    margin-bottom: 20px;
+    margin-bottom: 30px;
     color: DarkTurquoise;
     text-align: center;
 }
 
 #veille h3 {
     margin-top: 30px;
+    margin-bottom: 20px;
     color: DarkTurquoise;
 }
 
-#veille p, #veille li {
-    font-size: 1rem;
-    line-height: 1.6;
+#veille h4 {
+    color: DarkTurquoise;
+    margin-bottom: 10px;
 }
 
+#veille p,
+#veille li {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #333;
+}
+.intro {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 35px;
+}
+
+.intro h3 {
+    margin-top: 0;
+}
+.bloc {
+    margin-top: 40px;
+    padding-top: 10px;
+}
 .cards {
     display: flex;
     flex-direction: column;
     gap: 25px;
+    margin-top: 25px;
 }
 
 .card {
@@ -47,11 +78,12 @@
     overflow: hidden;
     display: flex;
     flex-wrap: wrap;
-    transition: transform 0.2s;
+    transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .card:hover {
     transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
 }
 
 .card img {
@@ -67,11 +99,14 @@
     min-width: 250px;
 }
 
-.card h4 {
-    color: DarkTurquoise;
-    margin-bottom: 10px;
+.card-content h4 {
+    margin-top: 0;
+    font-size: 1.15rem;
 }
 
+.card-content p {
+    margin-bottom: 10px;
+}
 .card a {
     display: inline-block;
     margin-top: 10px;
@@ -83,94 +118,440 @@
 .card a:hover {
     text-decoration: underline;
 }
-  
-@media (max-width: 600px) {
-    .card {
-        flex-direction: column;
-    }
-    .card img {
-        width: 100%;
-        height: 200px;
-    }
+.conclusion {
+    background: white;
+    padding: 25px;
+    margin-top: 45px;
+    border-radius: 8px;
+    border-left: 5px solid DarkTurquoise;
+}
+
+.conclusion h3 {
+    margin-top: 0;
 }
 
 .sources {
-    margin-top: 30px;
+    margin-top: 35px;
     padding-top: 20px;
     border-top: 1px solid #ccc;
     text-align: center;
 }
+
+.sources ul {
+    display: inline-block;
+    text-align: left;
+}
+
+.sources li {
+    margin-bottom: 8px;
+}
+
+@media (max-width: 600px) {
+
+    #veille {
+        padding: 20px;
+        margin: 15px;
+    }
+
+    #veille h2 {
+        font-size: 1.6rem;
+    }
+
+    .card {
+        flex-direction: column;
+    }
+
+    .card img {
+        width: 100%;
+        height: 200px;
+    }
+
+    .card-content {
+        min-width: auto;
+    }
+
+}
+
 </style>
 <section id="veille">
-    <h2> Veille Technologique</h2>
+
+    <h2>Veille Technologique</h2>
 
     <div class="intro">
+        <h3>Présentation de ma veille</h3>
+
         <p>
-            La veille technologique est l’activité qui consiste à se tenir informé des innovations et évolutions dans le domaine informatique
-            afin d’améliorer ses compétences et d’adapter ses projets aux nouvelles technologies.
-            Ma veille technologique a pour objectif de suivre les évolutions en 
-            intelligence artificielle par rapport au jeux vidéo afin de rester à jour sur les technologies émergentes et les éventuelles .
+            La veille technologique consiste à se tenir informé des
+            évolutions et innovations dans le domaine informatique.
+            Elle permet de comprendre les nouvelles technologies,
+            leurs avantages et leurs conséquences sur notre société.
+        </p>
+
+        <p>
+            Ma veille technologique porte sur la problématique :
+            <strong>
+                « L'humain devient-il trop dépendant de l'intelligence
+                artificielle au travail et dans sa façon de réfléchir ? »
+            </strong>
+        </p>
+
+        <p>
+            Avec le développement d'outils comme ChatGPT et Microsoft
+            Copilot, l'intelligence artificielle prend une place
+            importante dans notre quotidien et dans le monde professionnel.
+            Elle permet d'automatiser certaines tâches, de gagner du temps
+            et d'obtenir rapidement des réponses.
+        </p>
+
+        <p>
+            Cependant, cette facilité d'utilisation soulève plusieurs
+            questions : les travailleurs risquent-ils de devenir
+            dépendants de ces outils ? L'utilisation excessive de l'IA
+            peut-elle diminuer notre capacité à réfléchir par nous-mêmes ?
+        </p>
+
+        <p>
+            Cette veille a pour objectif d'étudier les conséquences
+            de l'intelligence artificielle sur le monde du travail,
+            sur nos capacités intellectuelles et sur notre autonomie.
         </p>
     </div>
-<div class="bloc">
-    <h3>L'IA dans les Jeux Vidéo</h3>
-    <div class="cards">
 
-        <div class="card">
-            <img src="images/creation-contenu-ia.jpg" alt="Création de contenu par IA dans un jeu vidéo">
-            <div class="card-content">
-                <h4>Création de contenu</h4>
-                <p>
-                    19 Juillet 2025<br>
-                    De plus en plus de jeux vidéo utilisent l'IA générative pour créer des graphismes,
-                    des dialogues ou du code. Selon une enquête de Totally Human, environ un jeu sur cinq
-                    sorti sur Steam en 2025 déclare y avoir recours, avec des exemples concrets comme
-                    <em>inZOI</em> ou <em>AI Roguelite</em>.
-                </p>
-                <a href="https://www.journaldugeek.com/2025/07/19/de-plus-en-plus-de-jeux-video-utilisent-lia-generative-pour-le-meilleur-et-pour-le-pire/"
-                   target="_blank" rel="noopener noreferrer">
-                    Lire l'article complet →
-                </a>
+    <div class="bloc">
+
+        <h3>1. L'IA transforme notre façon de travailler</h3>
+
+        <p>
+            L'intelligence artificielle transforme progressivement
+            le monde professionnel. De nombreuses entreprises utilisent
+            désormais des outils comme ChatGPT ou Copilot pour rédiger
+            des documents, analyser des données, générer du code
+            informatique ou automatiser certaines tâches.
+        </p>
+
+        <p>
+            Cette évolution permet aux salariés de gagner du temps
+            et de se concentrer sur des missions plus complexes.
+            Cependant, elle entraîne également des changements
+            dans les métiers et les compétences recherchées.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <img src="images/travail-ia.jpg"
+                     alt="Intelligence artificielle dans le monde professionnel">
+
+                <div class="card-content">
+
+                    <h4>L'IA et la transformation des emplois</h4>
+
+                    <p>
+                        20 mai 2025<br>
+                        Selon l'Organisation internationale du travail,
+                        un emploi sur quatre dans le monde présente
+                        une certaine exposition à l'intelligence
+                        artificielle générative. La majorité des emplois
+                        concernés devraient être transformés plutôt
+                        que totalement supprimés.
+                    </p>
+
+                    <a href="https://www.ilo.org/publications/generative-ai-and-jobs-2025-update"
+                       target="_blank" rel="noopener noreferrer">
+                        Lire l'article complet →
+                    </a>
+
+                </div>
             </div>
+
+
+            <div class="card">
+
+                <img src="images/productivite-ia.jpg"
+                     alt="Productivité grâce à l'intelligence artificielle">
+
+                <div class="card-content">
+
+                    <h4>Les conséquences sur la productivité</h4>
+
+                    <p>
+                        Mai 2026<br>
+                        Un rapport de l'Organisation internationale
+                        du travail analyse les effets de l'IA sur
+                        la productivité et l'organisation des entreprises.
+                        Il montre que les gains de temps sont réels,
+                        mais qu'ils ne se traduisent pas toujours
+                        par une augmentation de la production
+                        ou des salaires.
+                    </p>
+
+                    <a href="https://www.ilo.org/sites/default/files/2026-06/Research%20Brief_The%20impact%20of%20GenAi%20on%20jobs%20and%20work%20organization%20a%20review%20of%20empirical%20evidence.pdf"
+                       target="_blank" rel="noopener noreferrer">
+                        Lire le rapport complet →
+                    </a>
+
+                </div>
+            </div>
+
         </div>
 
-        <div class="card">
-            <img src="images/adoption-steam-ia.jpg" alt="Statistiques d'adoption de l'IA sur Steam">
-            <div class="card-content">
-                <h4>Une adoption qui s'accélère</h4>
-                <p>
-                    3 Novembre 2026<br>
-                    Près d'un jeu sur deux sorti sur Steam utilise désormais l'IA. Une analyse de 63 600 jeux
-                    publiés depuis janvier 2024 montre une adoption massive, surtout dans les petites productions,
-                    contre seulement 1,7 % à l'instauration de l'obligation de déclaration par Valve.
-                </p>
-                <a href="https://www.dexerto.fr/jeux-video/pres-un-jeu-sur-deux-sorti-sur-steam-utilise-ia-1663226/"
-                   target="_blank" rel="noopener noreferrer">
-                    Lire l'article complet →
-                </a>
-            </div>
-        </div>
-
-        <div class="card">
-            <img src="images/inquietudes-createurs.jpg" alt="Artistes et développeurs inquiets face à l'IA générative">
-            <div class="card-content">
-                <h4>Inquiétudes des créateurs</h4>
-                <p>
-                    3 Novembre 2025<br>
-                    Face au boom de l'IA générative, artistes et développeurs redoutent des pertes d'emploi.
-                    Si certains studios restent prudents, d'autres comme 11 Bit Studios ont été critiqués par
-                    les joueurs pour l'usage de textes générés par IA dans leurs jeux.
-                </p>
-                <a href="https://www.cbnews.fr/node/96410"
-                   target="_blank" rel="noopener noreferrer">
-                    Lire l'article complet →
-                </a>
-            </div>
-        </div>
+        <p>
+            <strong>Mon analyse :</strong>
+            L'IA représente une véritable évolution pour le monde
+            professionnel. Elle permet de réaliser certaines tâches
+            plus rapidement, mais les travailleurs doivent continuer
+            à développer leurs compétences pour rester capables
+            de comprendre et de contrôler leur travail.
+        </p>
 
     </div>
-</div>
+
+    <div class="bloc">
+
+        <h3>2. L'IA modifie notre façon de réfléchir</h3>
+
+        <p>
+            L'utilisation régulière de l'intelligence artificielle
+            peut également modifier notre manière de réfléchir,
+            d'apprendre et de résoudre des problèmes.
+        </p>
+
+        <p>
+            Lorsqu'une personne demande systématiquement à une IA
+            de rédiger un texte, de résoudre un exercice ou de trouver
+            une solution informatique, elle risque de moins pratiquer
+            certaines capacités comme la mémorisation, le raisonnement
+            et la recherche personnelle.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <img src="images/esprit-critique.jpg"
+                     alt="Esprit critique et intelligence artificielle">
+
+                <div class="card-content">
+
+                    <h4>L'IA et la diminution de l'esprit critique</h4>
+
+                    <p>
+                        Avril 2025<br>
+                        Une étude menée par Microsoft Research et
+                        Carnegie Mellon University auprès de 319
+                        travailleurs analyse les conséquences de l'IA
+                        sur l'esprit critique. Les chercheurs constatent
+                        que la confiance accordée à l'IA est associée
+                        à un effort de réflexion critique moins important.
+                    </p>
+
+                    <a href="https://doi.org/10.1145/3706598.3713778"
+                       target="_blank" rel="noopener noreferrer">
+                        Lire l'étude complète →
+                    </a>
+
+                </div>
+            </div>
+
+
+            <div class="card">
+
+                <img src="images/cerveau-ia.jpg"
+                     alt="Activité cérébrale et intelligence artificielle">
+
+                <div class="card-content">
+
+                    <h4>ChatGPT et les conséquences sur notre réflexion</h4>
+
+                    <p>
+                        10 juin 2025<br>
+                        Des chercheurs du MIT ont réalisé une expérience
+                        auprès de 54 participants afin de comparer
+                        la rédaction avec une intelligence artificielle,
+                        un moteur de recherche ou sans aucun outil.
+                        L'étude observe des différences d'activité
+                        cérébrale et de mémorisation selon les méthodes
+                        utilisées.
+                    </p>
+
+                    <a href="https://arxiv.org/abs/2506.08872"
+                       target="_blank" rel="noopener noreferrer">
+                        Lire la recherche complète →
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+
+        <p>
+            <strong>Mon analyse :</strong>
+            L'IA peut faciliter l'apprentissage, mais elle peut
+            également devenir un réflexe qui empêche certaines personnes
+            de chercher par elles-mêmes. Il est donc important
+            de réfléchir avant de demander une réponse à l'IA
+            et de toujours chercher à comprendre les résultats obtenus.
+        </p>
+
+    </div>
+    <div class="bloc">
+
+        <h3>3. Comment utiliser l'IA sans devenir dépendant ?</h3>
+
+        <p>
+            Face aux évolutions de l'intelligence artificielle,
+            il devient essentiel d'apprendre à utiliser ces outils
+            de manière responsable.
+        </p>
+
+        <p>
+            L'objectif n'est pas de supprimer l'utilisation de l'IA,
+            mais de conserver notre autonomie et notre capacité
+            à prendre des décisions.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <img src="images/competences-ia.jpg"
+                     alt="Développement des compétences humaines avec l'IA">
+
+                <div class="card-content">
+
+                    <h4>Les compétences humaines restent essentielles</h4>
+
+                    <p>
+                        2026<br>
+                        Dans son rapport sur les compétences à l'ère
+                        de l'intelligence artificielle, l'OCDE souligne
+                        l'importance de l'esprit critique, de la créativité,
+                        de la collaboration et de la capacité à apprendre.
+                        Ces compétences restent indispensables pour
+                        travailler efficacement avec l'IA.
+                    </p>
+
+                    <a href="https://www.oecd.org/en/publications/skills-in-the-ai-age_972bd15e-en/full-report/component-4.html"
+                       target="_blank" rel="noopener noreferrer">
+                        Lire le rapport →
+                    </a>
+
+                </div>
+            </div>
+
+
+            <div class="card">
+
+                <img src="images/entreprise-ia.jpg"
+                     alt="Intelligence artificielle dans les petites entreprises">
+
+                <div class="card-content">
+
+                    <h4>L'importance des compétences dans les entreprises</h4>
+
+                    <p>
+                        Novembre 2025<br>
+                        L'OCDE étudie les conséquences de l'IA générative
+                        dans les petites et moyennes entreprises.
+                        Le rapport souligne notamment l'importance
+                        croissante des compétences en analyse de données,
+                        en interprétation et en créativité.
+                    </p>
+
+                    <a href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/11/generative-ai-and-the-sme-workforce_83bafdfb/2d08b99d-en.pdf"
+                       target="_blank" rel="noopener noreferrer">
+                        Lire le rapport complet →
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+
+        <p>
+            <strong>Mon analyse :</strong>
+            Il faut considérer l'intelligence artificielle comme
+            un assistant et non comme un remplacement de notre
+            réflexion. Il est important de vérifier les informations,
+            de comprendre les réponses et de continuer à développer
+            ses propres compétences.
+        </p>
+
+    </div>
+    <div class="conclusion">
+
+        <h3>Conclusion de ma veille technologique</h3>
+
+        <p>
+            À travers cette veille technologique, j'ai pu constater
+            que l'intelligence artificielle transforme profondément
+            notre façon de travailler et de réfléchir.
+        </p>
+
+        <p>
+            Dans le monde professionnel, elle permet d'automatiser
+            certaines tâches, d'améliorer la productivité et de faciliter
+            le travail des salariés. Cependant, elle transforme
+            également les métiers et les compétences attendues
+            par les entreprises.
+        </p>
+
+        <p>
+            Sur le plan intellectuel, une utilisation excessive
+            peut entraîner une diminution de l'effort personnel,
+            notamment lorsque les utilisateurs font systématiquement
+            confiance aux réponses générées sans chercher à les vérifier.
+        </p>
+
+        <p>
+            Personnellement, je pense que l'intelligence artificielle
+            est une avancée technologique très utile, notamment
+            dans le domaine informatique. Cependant, elle ne doit pas
+            remplacer notre capacité à réfléchir, apprendre et résoudre
+            des problèmes.
+        </p>
+
+        <p>
+            Le véritable enjeu des prochaines années sera donc
+            de trouver un équilibre entre les capacités de l'IA
+            et les compétences humaines, afin de profiter de ses
+            avantages sans devenir dépendant de cette technologie.
+        </p>
+
+    </div>
+
+    <div class="sources">
+
+        <h3>Sources et suivi de ma veille</h3>
+
+        <p>
+            Pour réaliser cette veille, je me suis appuyé sur
+            des publications scientifiques, des recherches universitaires
+            et des rapports d'organisations internationales.
+        </p>
+
+        <ul>
+            <li>Organisation internationale du travail (OIT)</li>
+            <li>Microsoft Research</li>
+            <li>Carnegie Mellon University</li>
+            <li>MIT Media Lab</li>
+            <li>OCDE</li>
+            <li>arXiv</li>
+        </ul>
+
+        <p>
+            <strong>Thématique :</strong> Intelligence artificielle,
+            monde professionnel et capacités intellectuelles.
+        </p>
+
+        <p>
+            <strong>Dernière mise à jour :</strong> Décembre 2026
+        </p>
+
+    </div>
 
 </section>
+
 </body>
 </html>
